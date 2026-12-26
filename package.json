@@ -1,0 +1,11 @@
+{
+  "name": "away-gains",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test.js",
+    "build": "node --check app.js && node --check engine.js && node --check sw.js && node test.js",
+    "dev": "python3 -m http.server 8080"
+  }
+}

@@ -1,0 +1,5 @@
+
+> away-gains@1.0.0 build
+> node --check app.js && node --check engine.js && node --check sw.js && node test.js
+
+PASS: six rotations, macro energy, 44-page imposition, food totals, equipment fallbacks
