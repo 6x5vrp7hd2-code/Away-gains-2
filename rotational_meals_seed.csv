@@ -1,0 +1,13 @@
+id,title,food_env,timeline_slot,shift_suitability,calories,protein_g,carbs_g,fats_g,guidance
+ml_01,Canteen Wake-Up Protein Plate,canteen_mess_hall,wake_fuel,all,620,52,65,16,2 palm portions grilled chicken/eggs + 1 fist potatoes/toast + piece of fruit
+ml_02,Mess Hall Lean Mid-Shift Fuel,canteen_mess_hall,mid_shift,all,680,58,55,22,Lean beef/fish main + double mixed veg + moderate rice portion to prevent slump
+ml_03,Canteen Night-Shift Crossover Bowl,canteen_mess_hall,wake_fuel,night_shift,650,55,70,15,Roast turkey/chicken breast + boiled potatoes + steamed greens (no heavy gravy)
+ml_04,Mess Hall Wind-Down Sleep Plate,canteen_mess_hall,wind_down,all,580,42,60,18,Omelette or poached fish + slow-release oats/wholegrain bread; strictly zero caffeine
+ml_05,Hotel Breakfast Buffet High-Protein Stack,hotel_eating_out,wake_fuel,all,640,48,62,20,4 scrambled/poached eggs + 2 grilled back bacon/chicken sausages + 2 slices wholemeal toast
+ml_06,Supermarket / Service Station Grab-and-Go,hotel_eating_out,mid_shift,all,590,46,58,17,Pre-cooked chicken breast slices + microwave wholegrain rice pouch + banana
+ml_07,Restaurant / Pub Steak & Veg Decoder,hotel_eating_out,post_shift,all,720,60,50,28,8oz sirloin steak or grilled salmon + side salad/greens + half portion jacket potato
+ml_08,Hotel Room Pre-Sleep Yogurt & Casein Bowl,hotel_eating_out,wind_down,all,380,38,35,8,300g 0% Greek yogurt pot + handful of berries + 20g almonds
+ml_09,Overnight Oats & Whey Shaker,self_catering,wake_fuel,all,600,48,72,12,80g rolled oats + 1.5 scoops whey + 200ml semi-skimmed milk + chia seeds
+ml_10,"Batch-Cooked Chicken, Rice & Edamame Box",self_catering,mid_shift,all,690,60,75,14,200g diced chicken breast + 200g cooked basmati rice + 80g edamame + soy/garlic
+ml_11,10-Minute Turkey Mince & Sweet Potato Hash,self_catering,post_shift,all,670,55,68,18,200g 5% fat turkey mince + diced sweet potato + peppers + smoked paprika
+ml_12,Cottage Cheese & Oatcakes Wind-Down,self_catering,wind_down,all,410,35,38,12,250g cottage cheese + 4 oatcakes + sliced cucumber/tomatoes

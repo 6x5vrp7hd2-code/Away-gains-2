@@ -1,0 +1,31 @@
+id,name,pattern,equipment,fatigue_cost,sets,reps,rest_sec,cue
+ex_01,Kettlebell Deadlift,hinge,kettlebell,low,3,10-12,30,"Hinge hips back with flat spine, drive through heels"
+ex_02,Goblet Squat,squat,kettlebell,moderate,3,10-12,30,"Hold bell at chest, sit between heels, chest proud"
+ex_03,Two-Arm Kettlebell Swing,hinge_power,kettlebell,moderate,4,15-20,30,"Snap hips forward explosively, float bell to chest height"
+ex_04,Single-Arm Bent-Over Row,pull,kettlebell,low,3,8-10/side,30,"Brace forearm on thigh, pull bell toward hip pocket"
+ex_05,Single-Arm Overhead Press,push_vertical,kettlebell,moderate,3,6-8/side,30,"Clean to rack, brace abs and glutes, press straight overhead"
+ex_06,Kettlebell Halo,core_mobility,kettlebell,low,3,6/dir,30,"Orbit bell slowly around head, keep ribs tucked down"
+ex_07,Kettlebell Floor Press,push_horizontal,kettlebell,low,3,8-10/side,30,"Lie on floor with knees bent, press bell straight over chest"
+ex_08,Reverse Lunge (Goblet Hold),lunge,kettlebell,moderate,3,8/side,30,"Step back into 90-degree lunge, drive through front heel"
+ex_09,Gorilla Row,pull,kettlebell,moderate,3,8/side,30,"Wide hinge stance, alternate rowing bells without twisting torso"
+ex_10,Suitcase Carry,carry_core,kettlebell,low,3,30s/side,30,"Walk tall with bell at one side, resist leaning"
+ex_11,Single-Leg Romanian Deadlift,hinge_unilateral,kettlebell,moderate,3,8/side,30,"Hinge at hips keeping hips square to floor, extend free leg back"
+ex_12,Clean to Front Squat,squat_power,kettlebell,high,4,6-8/side,45,"Clean smoothly to rack, immediately drop into squat"
+ex_13,Dead Bug Pullover,core,kettlebell,low,3,8-10,30,"Lower bell overhead while extending one leg, keep lower back flat"
+ex_14,Single-Arm Swing-Clean-Press Chain,complex,kettlebell,high,4,3+3+3/side,60,Flow 3 swings into 3 cleans into 3 strict presses unbroken
+ex_15,Kettlebell Snatch,hinge_power,kettlebell,high,4,6/side,45,Punch hand through handle at top so bell lands softly overhead
+ex_16,Bodyweight Squat,squat,bodyweight,low,3,15-20,30,"Sit hips back and down, keep chest up"
+ex_17,Push-Up,push_horizontal,bodyweight,low,3,10-15,30,"Body in straight plank, elbows angled 45 degrees"
+ex_18,Bulgarian Split Squat,lunge,bodyweight,moderate,3,10/side,30,"Rear foot elevated on hotel bed/bench, lower back knee down"
+ex_19,Inverted Table/Desk Row,pull,bodyweight,low,3,10-12,30,Pull chest toward sturdy edge keeping body rigid
+ex_20,Plank Shoulder Taps,core,bodyweight,low,3,12/side,30,"Wide foot stance, tap opposite shoulder without rotating hips"
+ex_21,World's Greatest Stretch,mobility,bodyweight,low,2,5/side,15,"Deep lunge, rotate thoracic spine toward front knee"
+ex_22,Dumbbell Bench Press,push_horizontal,dumbbells,moderate,3,8-12,60,"Lower dumbbells to chest level, press up with control"
+ex_23,Dumbbell Romanian Deadlift,hinge,dumbbells,moderate,3,10-12,60,"Keep weights close to shins, hinge until hamstring stretch"
+ex_24,Chest-Supported Dumbbell Row,pull,dumbbells,low,3,10-12,45,"Lie prone on incline bench, drive elbows back"
+ex_25,Dumbbell Thruster,squat_power,dumbbells,high,3,8-10,60,Squat deep and use leg drive to press dumbbells overhead
+ex_26,Lat Pulldown,pull,cables,low,3,10-12,60,"Pull bar to upper chest, depress shoulder blades"
+ex_27,Cable Face Pull,pull_rear_delt,cables,low,3,15,45,"Pull rope toward forehead, externally rotate shoulders"
+ex_28,Barbell Back Squat,squat,barbell,high,4,6-8,90,"Brace core, break at hips and knees simultaneously"
+ex_29,Barbell Bench Press,push_horizontal,barbell,high,4,6-8,90,"Retract shoulder blades, touch mid-chest, drive bar up"
+ex_30,Pull-Up,pull,pullup_bar,moderate,3,6-10,60,"Dead hang start, pull chin clearly over bar"

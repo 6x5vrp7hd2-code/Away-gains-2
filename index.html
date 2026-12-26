@@ -1,1 +1,1180 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0F172A"><title>Away Gains</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./style.css"></head><body><header class="screen"><strong class="brand">AWAY <em>GAINS</em></strong><span>WORK AWAY. KEEP PROGRESSING.</span><nav id="nav"></nav></header><main id="app"></main><script type="module" src="./app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Away Gains" />
+  <link rel="apple-touch-icon" href="away-gains-logo.png" />
+  <link rel="icon" href="away-gains-logo.png" />
+  <title>Away Gains — Rotational Fitness & Nutrition</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1b2438;
+      --border: #26314a;
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-dark: #b45309;
+      --green: #10b981;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 86px;
+      line-height: 1.45;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--surface-2);
+    }
+    .brand-fallback {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #ea580c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #0b0f19;
+      font-size: 14px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      text-transform: uppercase;
+    }
+    .badge.night { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.4); }
+    .badge.travel { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border-color: rgba(59, 130, 246, 0.4); }
+    .badge.home { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+
+    main { max-width: 600px; margin: 0 auto; padding: 16px; }
+    .page { display: none; animation: fadeIn 0.18s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #172036, #0f1524);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .hero-img-wrap {
+      width: 100%;
+      max-height: 220px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-body { padding: 18px; }
+    .hero-title { font-size: 24px; font-weight: 800; margin: 0 0 6px; }
+    .hero-sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    h2 { font-size: 18px; margin: 0 0 12px; font-weight: 800; }
+    h3 { font-size: 15px; margin: 0; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #0b0f19;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-green { background: var(--green); color: #052e16; }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #0b0f19;
+      border-color: var(--accent);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+    .stat-val { font-size: 20px; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 18px;
+      border-left: 2px solid var(--border);
+      margin-left: 8px;
+      padding-bottom: 16px;
+    }
+    .timeline-item:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: -7px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+    .timeline-dot.workout { background: var(--green); }
+    .time-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .macro-bar {
+      display: flex;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .ex-row {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ex-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--accent);
+      background: transparent;
+      color: #0b0f19;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ex-check.done { background: var(--green); border-color: var(--green); }
+
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; font-weight: 600; }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+    .cal-day.day_shift { border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
+    .cal-day.night_shift { border-color: rgba(139, 92, 246, 0.5); background: rgba(139, 92, 246, 0.16); color: #ddd6fe; }
+    .cal-day.travel { border-color: rgba(59, 130, 246, 0.5); background: rgba(59, 130, 246, 0.16); color: #bfdbfe; }
+    .cal-day.home { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.12); color: #a7f3d0; }
+    .cal-day.selected { outline: 2px solid #fff; }
+
+    .timer-banner {
+      position: fixed;
+      bottom: 76px;
+      left: 12px;
+      right: 12px;
+      max-width: 576px;
+      margin: 0 auto;
+      background: #1e293b;
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 45;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .timer-banner.show { display: flex; }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(19, 26, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      z-index: 50;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      scrollbar-width: none;
+    }
+    nav.bottom-nav::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      flex: 1 0 auto;
+      min-width: 64px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 4px;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--accent); }
+    .nav-icon { font-size: 17px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="away-gains-logo.png" alt="Away Gains" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';" />
+    <div id="logoFallback" class="brand-fallback" style="display:none;">AG</div>
+    <span>AWAY GAINS</span>
+  </div>
+  <span id="headerShiftBadge" class="badge">Day Shift • Day 2</span>
+</header>
+
+<main>
+  <!-- PAGE 1: FRONT / WELCOME HOME -->
+  <section id="page-home" class="page active">
+    <div class="hero-card">
+      <div class="hero-img-wrap" id="heroImgWrap">
+        <img src="away-gains-hero.png" alt="Away Gains Hero" onerror="document.getElementById('heroImgWrap').style.display='none';" />
+      </div>
+      <div class="hero-body">
+        <div class="badge" style="display:inline-block; margin-bottom:10px;">Offshore • FIFO • Shift • Travel</div>
+        <h1 class="hero-title">Train & Fuel Around Your Rotation.</h1>
+        <p class="hero-sub">Daily wake-to-sleep meal timing and equipment-matched workouts built for rigs, hotels, cabins, and home gyms—100% offline.</p>
+        <button class="btn" onclick="goPage('today')">Open Today's Timeline →</button>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="stat-box">
+        <div class="stat-lbl">Active Cycle</div>
+        <div class="stat-val" id="homeCycleStat">14 / 14</div>
+        <div class="muted" id="homeDaySub">Day 2 of 28</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-lbl">Daily Target</div>
+        <div class="stat-val" id="homeKcalStat">2,450 kcal</div>
+        <div class="muted" id="homeProteinSub">185g Protein</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Quick Jump</h3>
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-ghost btn-sm" style="width:100%; padding:12px;" onclick="goPage('rotation')">📅 Edit Rotation</button>
+        <button class="btn btn-ghost btn-sm" style="width:100%; padding:12px;" onclick="goPage('workouts')">🏋️ Kettlebell Library</button>
+        <button class="btn btn-ghost btn-sm" style="width:100%; padding:12px;" onclick="goPage('locations')">📍 Site & Hotel Gear</button>
+        <button class="btn btn-ghost btn-sm" style="width:100%; padding:12px;" onclick="goPage('macros')">🥩 Macro Calculator</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: TODAY'S WAKE-TO-SLEEP TIMELINE -->
+  <section id="page-today" class="page">
+    <div class="card" style="padding:12px 14px;">
+      <div class="card-header" style="margin-bottom:6px;">
+        <div>
+          <div class="muted" id="todayLocLabel">Location: Offshore / Site (1 Kettlebell)</div>
+          <h3 id="todayHeaderTitle">Day 2 — Day Shift</h3>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="logFullWorkout()">✓ Complete Day</button>
+      </div>
+      <div class="pill-row" style="margin-bottom:0; margin-top:8px;">
+        <button class="pill active" id="shift-day_shift" onclick="setShiftOverride('day_shift')">☀️ Day Shift</button>
+        <button class="pill" id="shift-night_shift" onclick="setShiftOverride('night_shift')">🌙 Night Shift</button>
+        <button class="pill" id="shift-travel" onclick="setShiftOverride('travel')">✈️ Travel Day</button>
+        <button class="pill" id="shift-home" onclick="setShiftOverride('home')">🏠 Home Off-Rota</button>
+      </div>
+    </div>
+
+    <div id="timelineContainer"></div>
+  </section>
+
+  <!-- PAGE 3: ROTATION CALENDAR BUILDER -->
+  <section id="page-rotation" class="page">
+    <h2>Rotation & Shift Builder</h2>
+    <div class="pill-row">
+      <button class="pill" onclick="applyPreset(14, 14, 'split')">14 On / 14 Off (7D/7N)</button>
+      <button class="pill" onclick="applyPreset(21, 21, 'days')">21 On / 21 Off</button>
+      <button class="pill" onclick="applyPreset(4, 4, 'days')">4 On / 4 Off</button>
+      <button class="pill" onclick="applyPreset(4, 3, 'days')">Mon–Thu Away</button>
+    </div>
+
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <label>Days Away</label>
+          <input type="number" id="inpDaysAway" value="14" min="1" max="90" onchange="updateRotation()" />
+        </div>
+        <div>
+          <label>Days Home</label>
+          <input type="number" id="inpDaysHome" value="14" min="0" max="90" onchange="updateRotation()" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Away Shift Pattern</label>
+          <select id="inpShiftPattern" onchange="updateRotation()">
+            <option value="split">Split (First Half Days → Nights)</option>
+            <option value="days">All Day Shifts</option>
+            <option value="nights">All Night Shifts</option>
+          </select>
+        </div>
+        <div>
+          <label>Current Cycle Day</label>
+          <input type="number" id="inpCurrentDay" value="2" min="1" max="180" onchange="updateRotation()" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Day Shift Wake Time</label>
+          <input type="time" id="inpDayWake" value="05:30" onchange="updateRotation()" />
+        </div>
+        <div>
+          <label>Night Shift Wake Time</label>
+          <input type="time" id="inpNightWake" value="16:30" onchange="updateRotation()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3>Rotation Calendar (Tap Any Day)</h3>
+      </div>
+      <div class="muted" style="margin-bottom:8px;">Blue = Travel • Amber = Days • Purple = Nights • Green = Home</div>
+      <div id="calendarGrid" class="cal-grid"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: WORKOUTS & KETTLEBELL LIBRARY -->
+  <section id="page-workouts" class="page">
+    <h2>Workout & Kettlebell Library</h2>
+    <p class="muted" style="margin-top:-6px; margin-bottom:14px;">Tap "Set as Today's Workout" on any routine to load it straight into your Timeline.</p>
+    <div id="workoutLibraryContainer"></div>
+  </section>
+
+  <!-- PAGE 5: LOCATIONS & EQUIPMENT PROFILES -->
+  <section id="page-locations" class="page">
+    <h2>Locations & Food Setup</h2>
+    <div class="card">
+      <h3>Away / Site / Hotel Profile</h3>
+      <label>Location Name</label>
+      <input type="text" id="awayLocName" value="Offshore Platform / Hotel" onchange="saveLocations()" />
+      <label>Available Equipment</label>
+      <select id="awayEquip" onchange="saveLocations()">
+        <option value="kettlebell">1 Kettlebell Only</option>
+        <option value="hotel_gym">Hotel Gym (Dumbbells & Bench)</option>
+        <option value="full_gym">Full Site / Commercial Gym</option>
+        <option value="bodyweight">Bodyweight / Cabin Room Only</option>
+      </select>
+      <label>Food Environment</label>
+      <select id="awayFood" onchange="saveLocations()">
+        <option value="canteen">Canteen / Offshore Mess Hall</option>
+        <option value="hotel">Hotel Restaurants / Per Diem</option>
+        <option value="self">Self-Catering / Kitchenette</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h3>Home Profile</h3>
+      <label>Location Name</label>
+      <input type="text" id="homeLocName" value="Home Base" onchange="saveLocations()" />
+      <label>Available Equipment</label>
+      <select id="homeEquip" onchange="saveLocations()">
+        <option value="full_gym">Full Commercial / Garage Gym</option>
+        <option value="kettlebell">Kettlebells & Bodyweight</option>
+        <option value="hotel_gym">Dumbbells & Bench</option>
+      </select>
+      <label>Food Environment</label>
+      <select id="homeFood" onchange="saveLocations()">
+        <option value="self">Self-Catering (Full Kitchen)</option>
+        <option value="canteen">Batch Prep / Canteen</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- PAGE 6: MACROS & CANTEEN DECODER -->
+  <section id="page-macros" class="page">
+    <h2>Calorie & Macro Calculator</h2>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <label>Bodyweight (kg)</label>
+          <input type="number" id="calcWeight" value="85" />
+        </div>
+        <div>
+          <label>Height (cm)</label>
+          <input type="number" id="calcHeight" value="180" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Goal</label>
+          <select id="calcGoal">
+            <option value="cut">Fat Loss (-450 kcal)</option>
+            <option value="maintain" selected>Maintain on Rotation</option>
+            <option value="bulk">Lean Bulk (+300 kcal)</option>
+          </select>
+        </div>
+        <div>
+          <label>Shift Activity Level</label>
+          <select id="calcActivity">
+            <option value="1.35">Control Room / Desk / Driving</option>
+            <option value="1.55" selected>Moderate Site / Deck Work</option>
+            <option value="1.75">Heavy Manual / Rigging</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" style="margin-top:14px;" onclick="calculateMacros()">Calculate & Apply to Timeline</button>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="stat-box"><div class="stat-lbl">Calories</div><div class="stat-val" id="resKcal">2450</div></div>
+        <div class="stat-box"><div class="stat-lbl">Protein</div><div class="stat-val" id="resProt">185g</div></div>
+        <div class="stat-box"><div class="stat-lbl">Carbs</div><div class="stat-val" id="resCarb">245g</div></div>
+        <div class="stat-box"><div class="stat-lbl">Fats</div><div class="stat-val" id="resFat">75g</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Canteen & Hotel Plate Decoder</h3>
+      <p class="muted">No food scale on site? Use hand portions per meal:</p>
+      <div class="ex-row"><div><strong>Protein (45–60g):</strong> 2 palm-sized portions chicken, beef, fish, or 4–5 eggs</div></div>
+      <div class="ex-row"><div><strong>Carbs (50–70g):</strong> 1–1.5 cupped handfuls rice, potatoes, pasta, or oats</div></div>
+      <div class="ex-row"><div><strong>Fats (15–20g):</strong> 1 thumb of butter/oil, nuts, cheese, or oily fish</div></div>
+      <div class="ex-row"><div><strong>Micronutrients:</strong> 2 fists of mixed veg/salad on every main plate</div></div>
+    </div>
+  </section>
+
+  <!-- PAGE 7: PROGRESS & SETTINGS -->
+  <section id="page-progress" class="page">
+    <h2>Progress & Offline Data</h2>
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="stat-box">
+        <div class="stat-lbl">Sessions Completed</div>
+        <div class="stat-val" id="progCount">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-lbl">Offline Storage</div>
+        <div class="stat-val" style="color:var(--green);">Active</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Completed Session Log</h3>
+      <div id="logHistoryList" class="muted" style="margin-top:8px;">No workouts logged yet. Check off exercises in Today's Timeline and tap "Complete Day".</div>
+    </div>
+
+    <div class="card">
+      <h3>App Data Management</h3>
+      <p class="muted">All settings, rotations, and logs are saved locally on your iPhone so the app works offline offshore or in flight mode.</p>
+      <button class="btn btn-ghost" onclick="resetAllData()">Reset Default Settings</button>
+    </div>
+  </section>
+</main>
+
+<!-- FLOATING REST TIMER -->
+<div id="timerBanner" class="timer-banner">
+  <div>
+    <div style="font-size:11px; color:var(--muted); font-weight:700;">REST TIMER</div>
+    <div id="timerDisplay" style="font-size:22px; font-weight:800; color:var(--accent);">01:00</div>
+  </div>
+  <div style="display:flex; gap:6px;">
+    <button class="btn btn-ghost btn-sm" onclick="startTimer(30)">30s</button>
+    <button class="btn btn-ghost btn-sm" onclick="startTimer(60)">60s</button>
+    <button class="btn btn-ghost btn-sm" onclick="startTimer(90)">90s</button>
+    <button class="btn btn-sm" style="background:var(--red); color:#fff;" onclick="stopTimer()">✕</button>
+  </div>
+</div>
+
+<!-- 7-TAB BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="home" onclick="goPage('home')"><span class="nav-icon">🏠</span>Home</button>
+  <button class="nav-btn" data-page="today" onclick="goPage('today')"><span class="nav-icon">⏱️</span>Today</button>
+  <button class="nav-btn" data-page="rotation" onclick="goPage('rotation')"><span class="nav-icon">📅</span>Rotation</button>
+  <button class="nav-btn" data-page="workouts" onclick="goPage('workouts')"><span class="nav-icon">🏋️</span>Workouts</button>
+  <button class="nav-btn" data-page="locations" onclick="goPage('locations')"><span class="nav-icon">📍</span>Gear</button>
+  <button class="nav-btn" data-page="macros" onclick="goPage('macros')"><span class="nav-icon">🥩</span>Macros</button>
+  <button class="nav-btn" data-page="progress" onclick="goPage('progress')"><span class="nav-icon">📈</span>Log</button>
+</nav>
+
+<script>
+  const WORKOUTS = [
+    {
+      id: "kb_a",
+      title: "KB Routine A: Strength & Hinge (25m)",
+      equip: "kettlebell",
+      tag: "1 Kettlebell • Circuit",
+      exercises: [
+        { name: "Kettlebell Deadlift", sets: "4 × 10", cue: "Flat spine, hinge hips back, drive through heels" },
+        { name: "Goblet Squat", sets: "4 × 10", cue: "Hold horns tight at chest, elbows inside knees" },
+        { name: "Single-Arm Bent-Over Row", sets: "3 × 10/side", cue: "Brace forearm on front thigh, pull to hip pocket" },
+        { name: "Kettlebell Floor Press", sets: "3 × 8/side", cue: "Upper arm touches floor gently, press vertical" },
+        { name: "Kettlebell Halo", sets: "3 × 6/dir", cue: "Keep ribs tucked down, orbit slowly around head" }
+      ]
+    },
+    {
+      id: "kb_b",
+      title: "KB Routine B: Power & Conditioning (25m)",
+      equip: "kettlebell",
+      tag: "1 Kettlebell • Circuit",
+      exercises: [
+        { name: "Two-Arm Kettlebell Swing", sets: "4 × 15", cue: "Snap hips explosively, float bell to chest height" },
+        { name: "Goblet Reverse Lunge", sets: "3 × 8/side", cue: "90-degree knees, push through front heel" },
+        { name: "Single-Arm Overhead Press", sets: "3 × 6/side", cue: "Brace glutes & abs, bicep by ear at lockout" },
+        { name: "Gorilla Row", sets: "3 × 8/side", cue: "Wide hinge stance, row without twisting torso" },
+        { name: "Suitcase Carry", sets: "3 × 30s/side", cue: "Walk tall, resist leaning toward weighted side" }
+      ]
+    },
+    {
+      id: "kb_c",
+      title: "KB Complex 1: Single-Arm Unbroken Chain",
+      equip: "kettlebell",
+      tag: "1 Kettlebell • Complex",
+      exercises: [
+        { name: "1. Single-Arm Swing (Unbroken)", sets: "4 × 3/side", cue: "Flow straight into clean on rep 3 without setting bell down" },
+        { name: "2. Single-Arm Clean", sets: "4 × 3/side", cue: "Tame the arc, wrist straight in rack position" },
+        { name: "3. Strict Overhead Press", sets: "4 × 3/side", cue: "Press overhead from rack without leg drive" },
+        { name: "4. Racked Reverse Lunge", sets: "4 × 3/side", cue: "Keep bell locked in rack, step back smoothly" },
+        { name: "5. Racked Front Squat", sets: "4 × 3/side", cue: "Finish the chain with 3 deep squats before switching arms" }
+      ]
+    },
+    {
+      id: "kb_d",
+      title: "KB Complex 2: Posterior & Grind Flow",
+      equip: "kettlebell",
+      tag: "1 Kettlebell • Complex",
+      exercises: [
+        { name: "1. Single-Leg Romanian Deadlift", sets: "4 × 4/side", cue: "Keep hips square, hinge slow and controlled" },
+        { name: "2. Staggered-Stance Row", sets: "4 × 4/side", cue: "Step straight into split hinge and row 4 reps" },
+        { name: "3. Clean to Thruster", sets: "4 × 4/side", cue: "Clean to rack, squat deep, drive overhead in one motion" },
+        { name: "4. Two-Hand Goblet Squat", sets: "4 × 6", cue: "Switch to both hands on horns, 6 continuous reps" },
+        { name: "5. Two-Hand Kettlebell Swing", sets: "4 × 10", cue: "Drop straight from chest into 10 crisp swings" }
+      ]
+    },
+    {
+      id: "hotel_1",
+      title: "Hotel Gym Express Full-Body (30m)",
+      equip: "hotel_gym",
+      tag: "Dumbbells & Bench",
+      exercises: [
+        { name: "Dumbbell Romanian Deadlift", sets: "4 × 10", cue: "Push hips back until deep hamstring stretch" },
+        { name: "Incline Dumbbell Bench Press", sets: "4 × 10", cue: "Control lowering phase, press smoothly" },
+        { name: "Chest-Supported Dumbbell Row", sets: "3 × 12", cue: "Squeeze shoulder blades together at top" },
+        { name: "Bulgarian Split Squat", sets: "3 × 8/side", cue: "Rear foot on bench, drop back knee straight down" },
+        { name: "Dumbbell Thruster", sets: "3 × 10", cue: "Squat into overhead press for conditioning finish" }
+      ]
+    },
+    {
+      id: "full_1",
+      title: "Full Site / Home Gym Strength (45m)",
+      equip: "full_gym",
+      tag: "Barbell & Cables",
+      exercises: [
+        { name: "Barbell Back Squat", sets: "4 × 6–8", cue: "Brace core hard, drive knees out over toes" },
+        { name: "Barbell Bench Press", sets: "4 × 6–8", cue: "Feet planted, touch mid-chest, lock out strong" },
+        { name: "Weighted / Bodyweight Pull-Ups", sets: "3 × 8", cue: "Full dead hang to chin over bar" },
+        { name: "Seated Cable Row", sets: "3 × 10", cue: "Pull handle to lower sternum, tall chest" },
+        { name: "Cable Face Pulls", sets: "3 × 15", cue: "Pull rope to forehead, externally rotate shoulders" }
+      ]
+    },
+    {
+      id: "travel_1",
+      title: "Travel Day / Cabin Mobility & Core (15m)",
+      equip: "bodyweight",
+      tag: "No Equipment • Recovery",
+      exercises: [
+        { name: "World's Greatest Stretch", sets: "2 × 5/side", cue: "Open thoracic spine after long flights or drives" },
+        { name: "Tempo Bodyweight Squat", sets: "3 × 12", cue: "3 seconds down, pause at bottom, stand briskly" },
+        { name: "Push-Ups", sets: "3 × 10–15", cue: "Body in rigid plank line, elbows at 45 degrees" },
+        { name: "Plank Shoulder Taps", sets: "3 × 16", cue: "Keep hips completely still while tapping opposite shoulder" }
+      ]
+    }
+  ];
+
+  const MEAL_POOLS = {
+    canteen: [
+      [
+        { title: "Wake-Up Fuel (Mess Hall)", desc: "4 scrambled/poached eggs + 2 slices wholemeal toast + baked beans or fruit" },
+        { title: "Wake-Up Fuel (Swap)", desc: "Large bowl porridge oats made with milk + scoop whey protein + banana" }
+      ],
+      [
+        { title: "Mid-Shift High-Protein Plate", desc: "2 palm portions grilled chicken/beef + 1 fist rice/potatoes + double mixed veg" },
+        { title: "Mid-Shift Plate (Swap)", desc: "Baked salmon/cod fillet + jacket potato + side salad + olive oil dressing" }
+      ],
+      [
+        { title: "Pre-Workout Shift Snack", desc: "Greek yogurt pot + handful berries + 1 rice cake or cereal bar" },
+        { title: "Pre-Workout Snack (Swap)", desc: "Tuna & sweetcorn sandwich on wholemeal bread + apple" }
+      ],
+      [
+        { title: "Wind-Down Post-Shift Dinner", desc: "Lean turkey/chicken stir-fry or roast meat + steamed veg + small carb portion" },
+        { title: "Wind-Down Dinner (Swap)", desc: "Cottage cheese / high-protein yogurt bowl + oats + zero caffeine" }
+      ]
+    ],
+    hotel: [
+      [
+        { title: "Wake-Up Fuel (Hotel / Café)", desc: "Poached eggs on sourdough + grilled bacon medallions + black coffee" },
+        { title: "Wake-Up Fuel (Swap)", desc: "High-protein supermarket yogurt pouch + banana + protein bar" }
+      ],
+      [
+        { title: "Mid-Shift Per Diem Meal", desc: "Grilled chicken wrap or steak salad bowl + side of rice/wedges" },
+        { title: "Mid-Shift Meal (Swap)", desc: "Double chicken burrito bowl (extra beans, light cheese/sour cream)" }
+      ],
+      [
+        { title: "Pre-Workout Grab-and-Go", desc: "Ready-to-drink protein shake (30g+) + banana or flapjack" },
+        { title: "Pre-Workout (Swap)", desc: "Deli turkey/chicken breast packet + microwave rice pouch" }
+      ],
+      [
+        { title: "Wind-Down Hotel Dinner", desc: "Grilled steak, salmon, or half roast chicken + double seasonal vegetables" },
+        { title: "Wind-Down Dinner (Swap)", desc: "Supermarket rotisserie chicken breast + pre-washed salad bag" }
+      ]
+    ],
+    self: [
+      [
+        { title: "Wake-Up Fuel (Kitchen)", desc: "3 whole eggs + 100ml egg whites omelette + 2 slices seeded toast" },
+        { title: "Wake-Up Fuel (Swap)", desc: "80g oats cooked with whey protein + peanut butter + berries" }
+      ],
+      [
+        { title: "Mid-Shift Prep Box", desc: "200g cooked chicken breast + 150g basmati rice + broccoli & soy sauce" },
+        { title: "Mid-Shift Prep (Swap)", desc: "200g 5% lean beef mince chilli + kidney beans + sweet potato" }
+      ],
+      [
+        { title: "Pre-Workout Fuel", desc: "Whey isolate shake + 2 crumpets with honey" },
+        { title: "Pre-Workout (Swap)", desc: "200g 0% Greek yogurt + granola + sliced banana" }
+      ],
+      [
+        { title: "Wind-Down Dinner", desc: "180g salmon or cod + baby potatoes + asparagus/green beans" },
+        { title: "Wind-Down Dinner (Swap)", desc: "250g quark/cottage cheese + casein/whey + dark chocolate square" }
+      ]
+    ]
+  };
+
+  let state = JSON.parse(localStorage.getItem("awayGainsState")) || {
+    daysAway: 14,
+    daysHome: 14,
+    shiftPattern: "split",
+    currentDay: 2,
+    dayWake: "05:30",
+    nightWake: "16:30",
+    shiftOverride: null,
+    awayLocName: "Offshore Platform / Hotel",
+    awayEquip: "kettlebell",
+    awayFood: "canteen",
+    homeLocName: "Home Base",
+    homeEquip: "full_gym",
+    homeFood: "self",
+    kcal: 2450,
+    protein: 185,
+    carbs: 245,
+    fats: 75,
+    mealSwaps: [0, 0, 0, 0],
+    customWorkoutId: null,
+    checkedExercises: {},
+    logs: []
+  };
+
+  function saveState() {
+    localStorage.setItem("awayGainsState", JSON.stringify(state));
+  }
+
+  function goPage(pageId) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page-" + pageId).classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.page === pageId);
+    });
+    window.scrollTo(0, 0);
+    renderAll();
+  }
+
+  function getDayType(dayNum) {
+    if (dayNum > state.daysAway) return "home";
+    if (dayNum === 1) return "travel";
+    if (state.shiftPattern === "nights") return "night_shift";
+    if (state.shiftPattern === "split" && dayNum > Math.ceil(state.daysAway / 2)) return "night_shift";
+    return "day_shift";
+  }
+
+  function addHoursToTime(timeStr, offsetHours) {
+    const [h, m] = timeStr.split(":").map(Number);
+    const totalMins = (h * 60 + m + Math.round(offsetHours * 60)) % 1440;
+    const nh = String(Math.floor(totalMins / 60)).padStart(2, "0");
+    const nm = String(totalMins % 60).padStart(2, "0");
+    return `${nh}:${nm}`;
+  }
+
+  function setShiftOverride(type) {
+    state.shiftOverride = type;
+    state.customWorkoutId = null;
+    saveState();
+    renderToday();
+  }
+
+  function getActiveWorkout(activeShift, isHome) {
+    if (state.customWorkoutId) {
+      const found = WORKOUTS.find(w => w.id === state.customWorkoutId);
+      if (found) return found;
+    }
+    if (activeShift === "travel") return WORKOUTS.find(w => w.id === "travel_1");
+    const equip = isHome ? state.homeEquip : state.awayEquip;
+    const matching = WORKOUTS.filter(w => w.equip === equip);
+    if (matching.length === 0) return WORKOUTS[0];
+    return matching[(state.currentDay - 1) % matching.length];
+  }
+
+  function renderToday() {
+    const naturalShift = getDayType(state.currentDay);
+    const activeShift = state.shiftOverride || naturalShift;
+    const isHome = activeShift === "home";
+    const wakeTime = activeShift === "night_shift" ? state.nightWake : state.dayWake;
+    const foodEnv = isHome ? state.homeFood : state.awayFood;
+    const locName = isHome ? state.homeLocName : state.awayLocName;
+
+    // Update shift pills
+    ["day_shift", "night_shift", "travel", "home"].forEach(s => {
+      const el = document.getElementById("shift-" + s);
+      if (el) el.classList.toggle("active", activeShift === s);
+    });
+
+    const shiftLabels = {
+      day_shift: "Day Shift",
+      night_shift: "Night Shift",
+      travel: "Travel / Transit Day",
+      home: "Home Off-Rotation"
+    };
+
+    document.getElementById("todayLocLabel").textContent = `Location: ${locName}`;
+    document.getElementById("todayHeaderTitle").textContent = `Day ${state.currentDay} — ${shiftLabels[activeShift]}`;
+
+    const badge = document.getElementById("headerShiftBadge");
+    badge.textContent = `${shiftLabels[activeShift]} • Day ${state.currentDay}`;
+    badge.className = "badge " + (activeShift === "night_shift" ? "night" : activeShift === "travel" ? "travel" : activeShift === "home" ? "home" : "");
+
+    const slots = [
+      { offset: 0.5, label: "+0:30", type: "meal", idx: 0, ratio: 0.25 },
+      { offset: 5.0, label: "+5:00", type: "meal", idx: 1, ratio: 0.30 },
+      { offset: 10.5, label: "+10:30", type: "meal", idx: 2, ratio: 0.18 },
+      { offset: 12.0, label: "+12:00", type: "workout" },
+      { offset: 14.0, label: "+14:00", type: "meal", idx: 3, ratio: 0.27 }
+    ];
+
+    const workout = getActiveWorkout(activeShift, isHome);
+    const pool = MEAL_POOLS[foodEnv] || MEAL_POOLS.canteen;
+
+    let html = "";
+    slots.forEach(slot => {
+      const clock = addHoursToTime(wakeTime, slot.offset);
+      if (slot.type === "meal") {
+        const variantIdx = state.mealSwaps[slot.idx] % 2;
+        const meal = pool[slot.idx][variantIdx];
+        const mKcal = Math.round(state.kcal * slot.ratio);
+        const mP = Math.round(state.protein * slot.ratio);
+        const mC = Math.round(state.carbs * slot.ratio);
+        const mF = Math.round(state.fats * slot.ratio);
+
+        html += `
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="time-tag">${slot.label} Awake (${clock})</div>
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-header">
+                <h3>${meal.title}</h3>
+                <button class="btn btn-ghost btn-sm" onclick="swapMeal(${slot.idx})">↻ Swap</button>
+              </div>
+              <div class="muted">${meal.desc}</div>
+              <div class="macro-bar">
+                <span><strong>${mKcal}</strong> kcal</span>
+                <span><strong>${mP}g</strong> P</span>
+                <span><strong>${mC}g</strong> C</span>
+                <span><strong>${mF}g</strong> F</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        let exHtml = workout.exercises.map((ex, i) => {
+          const key = `${workout.id}_${i}`;
+          const isDone = !!state.checkedExercises[key];
+          return `
+            <div class="ex-row">
+              <div>
+                <div style="font-weight:700; font-size:13px;">${ex.name} <span style="color:var(--accent);">(${ex.sets})</span></div>
+                <div class="muted" style="font-size:12px;">${ex.cue}</div>
+              </div>
+              <button class="ex-check ${isDone ? "done" : ""}" onclick="toggleExercise('${key}')">${isDone ? "✓" : ""}</button>
+            </div>
+          `;
+        }).join("");
+
+        html += `
+          <div class="timeline-item">
+            <div class="timeline-dot workout"></div>
+            <div class="time-tag" style="color:var(--green);">${slot.label} Awake (${clock}) • TRAINING</div>
+            <div class="card" style="margin-bottom:0; border-color:rgba(16,185,129,0.4);">
+              <div class="card-header">
+                <div>
+                  <span class="badge home" style="margin-bottom:6px; display:inline-block;">${workout.tag}</span>
+                  <h3>${workout.title}</h3>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="cycleWorkout()">↻ Swap</button>
+              </div>
+              ${exHtml}
+            </div>
+          </div>
+        `;
+      }
+    });
+
+    document.getElementById("timelineContainer").innerHTML = html;
+  }
+
+  function swapMeal(slotIdx) {
+    state.mealSwaps[slotIdx] = (state.mealSwaps[slotIdx] + 1) % 2;
+    saveState();
+    renderToday();
+  }
+
+  function cycleWorkout() {
+    const currentIdx = WORKOUTS.findIndex(w => w.id === getActiveWorkout(state.shiftOverride || getDayType(state.currentDay), false).id);
+    const nextIdx = (currentIdx + 1) % WORKOUTS.length;
+    state.customWorkoutId = WORKOUTS[nextIdx].id;
+    saveState();
+    renderToday();
+  }
+
+  function toggleExercise(key) {
+    state.checkedExercises[key] = !state.checkedExercises[key];
+    saveState();
+    renderToday();
+    if (state.checkedExercises[key]) startTimer(60);
+  }
+
+  function applyPreset(away, home, pattern) {
+    state.daysAway = away;
+    state.daysHome = home;
+    state.shiftPattern = pattern;
+    state.currentDay = 1;
+    state.shiftOverride = null;
+    saveState();
+    renderAll();
+  }
+
+  function updateRotation() {
+    state.daysAway = Math.max(1, parseInt(document.getElementById("inpDaysAway").value) || 14);
+    state.daysHome = Math.max(0, parseInt(document.getElementById("inpDaysHome").value) || 14);
+    state.shiftPattern = document.getElementById("inpShiftPattern").value;
+    const total = state.daysAway + state.daysHome;
+    state.currentDay = Math.min(total, Math.max(1, parseInt(document.getElementById("inpCurrentDay").value) || 1));
+    state.dayWake = document.getElementById("inpDayWake").value || "05:30";
+    state.nightWake = document.getElementById("inpNightWake").value || "16:30";
+    state.shiftOverride = null;
+    saveState();
+    renderAll();
+  }
+
+  function selectCalendarDay(day) {
+    state.currentDay = day;
+    state.shiftOverride = null;
+    state.customWorkoutId = null;
+    saveState();
+    goPage("today");
+  }
+
+  function renderCalendar() {
+    document.getElementById("inpDaysAway").value = state.daysAway;
+    document.getElementById("inpDaysHome").value = state.daysHome;
+    document.getElementById("inpShiftPattern").value = state.shiftPattern;
+    document.getElementById("inpCurrentDay").value = state.currentDay;
+    document.getElementById("inpDayWake").value = state.dayWake;
+    document.getElementById("inpNightWake").value = state.nightWake;
+
+    const total = state.daysAway + state.daysHome;
+    let html = "";
+    for (let d = 1; d <= total; d++) {
+      const type = getDayType(d);
+      const shortLbl = type === "travel" ? "TRV" : type === "night_shift" ? "NGT" : type === "home" ? "HOM" : "DAY";
+      html += `
+        <div class="cal-day ${type} ${d === state.currentDay ? "selected" : ""}" onclick="selectCalendarDay(${d})">
+          <div>${d}</div>
+          <div style="font-size:9px; opacity:0.85;">${shortLbl}</div>
+        </div>
+      `;
+    }
+    document.getElementById("calendarGrid").innerHTML = html;
+  }
+
+  function renderWorkoutLibrary() {
+    let html = WORKOUTS.map(w => {
+      const list = w.exercises.map(e => `<div class="muted" style="margin-top:4px;">• <strong>${e.name}</strong> — ${e.sets}</div>`).join("");
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="badge" style="margin-bottom:6px; display:inline-block;">${w.tag}</span>
+              <h3>${w.title}</h3>
+            </div>
+          </div>
+          ${list}
+          <button class="btn btn-sm" style="margin-top:12px; width:100%;" onclick="loadLibraryWorkout('${w.id}')">Set as Today's Workout</button>
+        </div>
+      `;
+    }).join("");
+    document.getElementById("workoutLibraryContainer").innerHTML = html;
+  }
+
+  function loadLibraryWorkout(id) {
+    state.customWorkoutId = id;
+    saveState();
+    goPage("today");
+  }
+
+  function saveLocations() {
+    state.awayLocName = document.getElementById("awayLocName").value;
+    state.awayEquip = document.getElementById("awayEquip").value;
+    state.awayFood = document.getElementById("awayFood").value;
+    state.homeLocName = document.getElementById("homeLocName").value;
+    state.homeEquip = document.getElementById("homeEquip").value;
+    state.homeFood = document.getElementById("homeFood").value;
+    state.customWorkoutId = null;
+    saveState();
+    renderToday();
+  }
+
+  function calculateMacros() {
+    const w = parseFloat(document.getElementById("calcWeight").value) || 85;
+    const h = parseFloat(document.getElementById("calcHeight").value) || 180;
+    const goal = document.getElementById("calcGoal").value;
+    const act = parseFloat(document.getElementById("calcActivity").value) || 1.55;
+
+    const bmr = 10 * w + 6.25 * h - 5 * 32 + 5;
+    let tdee = Math.round(bmr * act);
+    if (goal === "cut") tdee -= 450;
+    if (goal === "bulk") tdee += 300;
+
+    const protein = Math.round(w * 2.1);
+    const fats = Math.round((tdee * 0.27) / 9);
+    const carbs = Math.max(80, Math.round((tdee - protein * 4 - fats * 9) / 4));
+
+    state.kcal = tdee;
+    state.protein = protein;
+    state.carbs = carbs;
+    state.fats = fats;
+    saveState();
+    renderAll();
+  }
+
+  function logFullWorkout() {
+    const activeShift = state.shiftOverride || getDayType(state.currentDay);
+    const w = getActiveWorkout(activeShift, activeShift === "home");
+    const entry = {
+      date: new Date().toLocaleDateString("en-GB"),
+      day: state.currentDay,
+      workout: w.title
+    };
+    state.logs.unshift(entry);
+    state.checkedExercises = {};
+    saveState();
+    renderAll();
+    goPage("progress");
+  }
+
+  function resetAllData() {
+    localStorage.removeItem("awayGainsState");
+    location.reload();
+  }
+
+  let timerInterval = null;
+  function startTimer(seconds) {
+    clearInterval(timerInterval);
+    let remaining = seconds;
+    const banner = document.getElementById("timerBanner");
+    const display = document.getElementById("timerDisplay");
+    banner.classList.add("show");
+
+    function tick() {
+      const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+      const s = String(remaining % 60).padStart(2, "0");
+      display.textContent = `${m}:${s}`;
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+        display.textContent = "GO!";
+        setTimeout(() => banner.classList.remove("show"), 2500);
+      }
+      remaining--;
+    }
+    tick();
+    timerInterval = setInterval(tick, 1000);
+  }
+
+  function stopTimer() {
+    clearInterval(timerInterval);
+    document.getElementById("timerBanner").classList.remove("show");
+  }
+
+  function renderAll() {
+    const total = state.daysAway + state.daysHome;
+    document.getElementById("homeCycleStat").textContent = `${state.daysAway} / ${state.daysHome}`;
+    document.getElementById("homeDaySub").textContent = `Day ${state.currentDay} of ${total}`;
+    document.getElementById("homeKcalStat").textContent = `${state.kcal.toLocaleString()} kcal`;
+    document.getElementById("homeProteinSub").textContent = `${state.protein}g Protein`;
+
+    document.getElementById("awayLocName").value = state.awayLocName;
+    document.getElementById("awayEquip").value = state.awayEquip;
+    document.getElementById("awayFood").value = state.awayFood;
+    document.getElementById("homeLocName").value = state.homeLocName;
+    document.getElementById("homeEquip").value = state.homeEquip;
+    document.getElementById("homeFood").value = state.homeFood;
+
+    document.getElementById("resKcal").textContent = state.kcal;
+    document.getElementById("resProt").textContent = state.protein + "g";
+    document.getElementById("resCarb").textContent = state.carbs + "g";
+    document.getElementById("resFat").textContent = state.fats + "g";
+
+    document.getElementById("progCount").textContent = state.logs.length;
+    if (state.logs.length > 0) {
+      document.getElementById("logHistoryList").innerHTML = state.logs.map(l =>
+        `<div class="ex-row"><div><strong>${l.workout}</strong><div class="muted">Rota Day ${l.day} • ${l.date}</div></div><span class="badge home">Done</span></div>`
+      ).join("");
+    }
+
+    renderToday();
+    renderCalendar();
+    renderWorkoutLibrary();
+  }
+
+  renderAll();
+</script>
+</body>
+</html>
